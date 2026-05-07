@@ -2,6 +2,9 @@ package lele_kids;
 
 import java.util.Scanner;
 
+import lele_kids.controller.EcommerceController;
+import lele_kids.model.RoupaInfantil;
+
 public class Menu {
 
 	private static final Scanner leia = new Scanner(System.in);
@@ -9,6 +12,12 @@ public class Menu {
 	public static void main(String[] args) {
 
 		int opcao;
+
+		EcommerceController produtos = new EcommerceController();
+
+		// Produtos de teste
+		RoupaInfantil roupa1 = new RoupaInfantil(1, "Vestido Infantil", 89.90, 10, "M", "Rosa");
+		RoupaInfantil roupa2 = new RoupaInfantil(2, "Conjunto Infantil", 119.90, 5, "G", "Azul");
 
 		while (true) {
 
@@ -38,18 +47,23 @@ public class Menu {
 			switch (opcao) {
 			case 1:
 				System.out.println("Cadastrar Produtos\n\n");
+				produtos.cadastrar(roupa1);
+				produtos.cadastrar(roupa2);
 
 				break;
 			case 2:
 				System.out.println("Listar todas os Produtos\n\n");
+				produtos.listarTodos();
 
 				break;
 			case 3:
-				System.out.println("Atualizar o Produtos\n\n");
+				System.out.println("Atualizar Produto\n\n");
+				produtos.procurarPorId(1);
 
 				break;
 			case 4:
 				System.out.println("Excluir Produto\n\n");
+				produtos.procurarPorId(10);
 
 				break;
 			default:
