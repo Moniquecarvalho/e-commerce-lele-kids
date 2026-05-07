@@ -4,9 +4,9 @@ import java.util.Scanner;
 
 public class Menu {
 
-	public static void main(String[] args) {
+	private static final Scanner leia = new Scanner(System.in);
 
-		Scanner leia = new Scanner(System.in);
+	public static void main(String[] args) {
 
 		int opcao;
 
